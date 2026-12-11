@@ -766,7 +766,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder dbus-daemon xvfb xauth
+          sudo apt-get install -y flatpak flatpak-builder dbus-daemon xvfb xauth gnome-keyring libsecret-tools
           shopt -s nullglob
           archives=(dist-release/*-linux.zip)
           test "${#archives[@]}" -eq 1

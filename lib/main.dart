@@ -39,7 +39,8 @@ class _SendToLinkwardenAppState extends State<SendToLinkwardenApp> {
           );
         }
       });
-    } else {
+    } else if (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS) {
       // Listen to media sharing coming from outside the app while the app is in the memory.
       _intentSub = ReceiveSharingIntent.instance.getMediaStream().listen(
         (value) async {

@@ -44,6 +44,11 @@ flatpak run --user --command=sh "$id" -ec '
 '
 xvfb-run -a dbus-run-session -- bash -ec '
   id=com.arran4.send_to_linkwarden_v3
+  # Isolated, disposable CI keyring; never unlock a real user keyring here.
+  printf "%s" ci-only-password | gnome-keyring-daemon --unlock
+  printf "%s" ci-only-probe | secret-tool store --label="CI probe" purpose flatpak-ci
+  test "$(secret-tool lookup purpose flatpak-ci)" = ci-only-probe
+  secret-tool clear purpose flatpak-ci
   flatpak run --user --nosocket=wayland --socket=x11 --env=LIBGL_ALWAYS_SOFTWARE=1 "$id" >gui.log 2>&1 &
   pid=$!
   trap "flatpak kill $id || true; cat gui.log; kill $pid 2>/dev/null || true" EXIT
