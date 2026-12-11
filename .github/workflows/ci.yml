@@ -689,6 +689,9 @@ jobs:
       contents: write
       discussions: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Collect release artifacts
         uses: actions/download-artifact@v4
         with:
@@ -732,11 +735,48 @@ jobs:
           ls dist-release/firefox_extension.zip || { echo "Missing Firefox extension"; false; }
           echo "All required artifacts verified."
 
-      - name: Create published GitHub release and upload assets
+      - name: Include application icon in the Linux ZIP
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          archives=(dist-release/*-linux.zip)
+          test "${#archives[@]}" -eq 1
+          tmp=$(mktemp -d)
+          cp assets/logo-512.png "$tmp/flatpak-icon.png"
+          zip -j "${archives[0]}" "$tmp/flatpak-icon.png"
+          rm -rf "$tmp"
+      - name: Create draft GitHub release and upload assets
         uses: softprops/action-gh-release@v2
         with:
-          draft: false
+          draft: true
           tag_name: ${{ needs.release-context.outputs.release_tag }}
           prerelease: ${{ contains(needs.release-context.outputs.release_tag, '-rc') || contains(needs.release-context.outputs.release_tag, '-alpha') || contains(needs.release-context.outputs.release_tag, '-beta') || contains(needs.release-context.outputs.release_tag, '-test') }}
           generate_release_notes: true
           files: dist-release/**
+
+      - name: Stage Flatpak package metadata
+        uses: arran4/pull-packager@v0.0.10
+        with:
+          version: v0.0.10
+          mode: release
+          tag: ${{ needs.release-context.outputs.release_tag }}
+          targets: flatpak
+          upload: 'false'
+      - name: Verify the exact Flatpak release archive
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder dbus-daemon xvfb xauth
+          shopt -s nullglob
+          archives=(dist-release/*-linux.zip)
+          test "${#archives[@]}" -eq 1
+          dbus-run-session -- bash scripts/test-flatpak.sh "${archives[0]}" candidate/com.arran4.send_to_linkwarden_v3-flatpak-manifest.json
+      - name: Upload verified metadata and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-context.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release upload "$TAG" candidate/com.arran4.send_to_linkwarden_v3-flatpak-app.json candidate/com.arran4.send_to_linkwarden_v3-flatpak-manifest.json candidate/pull-packager-index.json
+          gh release edit "$TAG" --draft=false

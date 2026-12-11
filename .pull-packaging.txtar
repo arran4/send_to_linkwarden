@@ -1,0 +1,71 @@
+Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
+-- config.json --
+{
+  "name": "send_to_linkwarden",
+  "license": "GPL-3.0-only",
+  "targets": {
+    "flatpak": {
+      "id": "com.arran4.send_to_linkwarden_v3",
+      "branch": "stable",
+      "flatpak-assets": {
+        "x86_64": "*-linux.zip"
+      }
+    }
+  }
+}
+-- flatpak-binary/manifest.json.tmpl --
+{
+  "app-id": "com.arran4.send_to_linkwarden_v3",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "50",
+  "sdk": "org.gnome.Sdk",
+  "command": "send_to_linkwarden",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--talk-name=org.freedesktop.secrets"
+  ],
+  "modules": [
+    {
+      "name": "send_to_linkwarden",
+      "buildsystem": "simple",
+      "build-commands": [
+        "bundle=$(find release -type f -name send_to_linkwarden -print); test -f \"$bundle\"; root=$(dirname \"$bundle\"); test -f \"$root/lib/libflutter_linux_gtk.so\"; test -f \"$root/data/icudtl.dat\"; install -d /app/lib/send_to_linkwarden; cp -a \"$root/.\" /app/lib/send_to_linkwarden/",
+        "chmod 755 /app/lib/send_to_linkwarden/send_to_linkwarden",
+        "install -Dm755 launch.sh /app/bin/send_to_linkwarden",
+        "install -Dm644 com.arran4.send_to_linkwarden_v3.desktop /app/share/applications/com.arran4.send_to_linkwarden_v3.desktop",
+        "install -Dm644 com.arran4.send_to_linkwarden_v3.metainfo.xml /app/share/metainfo/com.arran4.send_to_linkwarden_v3.metainfo.xml",
+        "install -Dm644 release/flatpak-icon.png /app/share/icons/hicolor/512x512/apps/com.arran4.send_to_linkwarden_v3.png"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": {{ json .Asset.URL }},
+          "sha256": {{ json .Asset.SHA256 }},
+          "strip-components": 0,
+          "dest": "release"
+        },
+        {
+          "type": "script",
+          "dest-filename": "launch.sh",
+          "commands": [
+            "exec /app/lib/send_to_linkwarden/send_to_linkwarden \"$@\""
+          ]
+        },
+        {
+          "type": "inline",
+          "dest-filename": "com.arran4.send_to_linkwarden_v3.desktop",
+          "contents": "[Desktop Entry]\nType=Application\nName=Send to Linkwarden\nComment=Save links to your Linkwarden instance\nExec=send_to_linkwarden\nIcon=com.arran4.send_to_linkwarden_v3\nTerminal=false\nCategories=Network;Utility;\n"
+        },
+        {
+          "type": "inline",
+          "dest-filename": "com.arran4.send_to_linkwarden_v3.metainfo.xml",
+          "contents": "<component type=\"desktop-application\"><id>com.arran4.send_to_linkwarden_v3</id><name>Send to Linkwarden</name><summary>Save links to your Linkwarden instance</summary><metadata_license>CC0-1.0</metadata_license><project_license>GPL-3.0-only</project_license><description><p>Submit links with a title and description to a self-hosted Linkwarden instance.</p></description><launchable type=\"desktop-id\">com.arran4.send_to_linkwarden_v3.desktop</launchable><url type=\"homepage\">https://github.com/arran4/send_to_linkwarden</url><releases><release version=\"{{ .Version }}\" date=\"{{ .ReleaseDate }}\"/></releases><content_rating type=\"oars-1.1\"/></component>"
+        }
+      ]
+    }
+  ]
+}
