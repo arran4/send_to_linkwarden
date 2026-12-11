@@ -31,6 +31,8 @@ flatpak build-bundle repo application.flatpak "$id" master
 flatpak install --user --noninteractive ./application.flatpak
 flatpak info --user "$id"
 flatpak run --user --command=sh "$id" -ec '
+  test ! -e /app/jre
+  test ! -e /app/lib/send_to_linkwarden/lib/libdartjni.so
   for binary in /app/lib/send_to_linkwarden/send_to_linkwarden /app/lib/send_to_linkwarden/lib/*.so; do
     echo "Checking $binary"
     # Plugins are loaded by the Flutter runner, whose $ORIGIN/lib search path
@@ -50,6 +52,6 @@ xvfb-run -a dbus-run-session -- bash -ec '
     sleep 1
     kill -0 "$pid"
   done
-  ! grep -Ei "error while loading shared libraries|symbol lookup error" gui.log
+  ! grep -Ei "error while loading shared libraries|symbol lookup error|Failed to load dynamic library|Unhandled Exception|libdartjni.so.*not found" gui.log
 '
 flatpak uninstall --user --noninteractive "$id"
