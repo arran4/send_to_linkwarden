@@ -588,7 +588,7 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y appstream clang cmake desktop-file-utils fakeroot fuse gir1.2-appindicator3-0.1 libappindicator3-1 libappindicator3-dev libarchive-tools libgdk-pixbuf-2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgtk-3-dev libjsoncpp-dev libmpv-dev libnotify-bin libnotify-dev libsecret-1-0 libsecret-1-dev libunwind-dev locate make mpv ninja-build patchelf pkg-config python3-pip python3-setuptools strace tar xmlstarlet
+          sudo apt-get install -y appstream clang cmake desktop-file-utils fakeroot fuse gir1.2-appindicator3-0.1 libappindicator3-1 libappindicator3-dev libarchive-tools libgdk-pixbuf-2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgtk-3-dev libjsoncpp-dev libmpv-dev libnotify-bin libnotify-dev libsecret-1-0 libsecret-1-dev libunwind-dev locate make mpv ninja-build patchelf pkg-config rpm python3-pip python3-setuptools strace tar xmlstarlet
       - name: Install AppImage Tool
         run: |
           wget -O appimagetool "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"
@@ -617,7 +617,12 @@ jobs:
           flutter pub get
           flutter test
           dart pub global activate fastforge
+          export PATH="$GITHUB_WORKSPACE/scripts/rpm-compat:$PATH"
           fastforge package --platform=linux --targets=deb,rpm,pacman,zip
+          mapfile -t rpms < <(find dist -maxdepth 2 -name '*-linux.rpm' -type f)
+          test "${#rpms[@]}" -eq 1
+          rpm -qip "${rpms[0]}"
+          rpm -qlp "${rpms[0]}" | grep -E '/(bin|share/send_to_linkwarden|opt)/'
           fastforge package --platform=android --targets=apk,aab --build-target-platform=android-arm,android-arm64
           fastforge package --platform=web --targets=zip
       - name: Deploy Android to Play Store
