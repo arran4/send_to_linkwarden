@@ -581,10 +581,15 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: ${{ env.DART_VERSION }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
           cache: true
           flutter-version-file: .fvmrc
+      - run: flutter config --jdk-dir "$JAVA_HOME"
       - name: Install Dependencies
         run: |
           sudo apt-get update -y
