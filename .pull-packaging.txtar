@@ -26,9 +26,19 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
     "--socket=wayland",
     "--socket=fallback-x11",
     "--device=dri",
-    "--talk-name=org.freedesktop.secrets"
+    "--talk-name=org.freedesktop.secrets",
+    "--env=JAVA_HOME=/app/jre",
+    "--env=LD_LIBRARY_PATH=/app/lib:/app/jre/lib/server"
   ],
   "modules": [
+    {
+      "name": "openjdk21-runtime",
+      "buildsystem": "simple",
+      "build-commands": [
+        "/usr/lib/sdk/openjdk21/install.sh",
+        "test -f /app/jre/lib/server/libjvm.so"
+      ]
+    },
     {
       "name": "send_to_linkwarden",
       "buildsystem": "simple",
@@ -67,5 +77,8 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
         }
       ]
     }
+  ],
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.openjdk21"
   ]
 }
