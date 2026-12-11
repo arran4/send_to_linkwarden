@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Temporary, narrowly scoped backport of https://github.com/fastforgedev/fastforge/pull/384.
+set -euo pipefail
+real_rpmbuild=/usr/bin/rpmbuild
+if (( $# > 0 )); then
+  spec="${!#}"
+  if [[ -f "$spec" && -n "${GITHUB_WORKSPACE:-}" ]]; then
+    spec="$(realpath -- "$spec")"
+    case "$spec" in
+      "$GITHUB_WORKSPACE"/dist/*/rpmbuild/SPECS/send_to_linkwarden.spec)
+        # Only modify the known broken generator output, not arbitrary specs.
+        if grep -Fq 'cp -r send_to_linkwarden/* ' "$spec"; then
+          if grep -Fxq 'cd "%{_topdir}/BUILD"' "$spec"; then
+            echo "RPM spec already contains upstream FastForge #384 fix."
+          else
+            [[ $(grep -Ec '^%install[[:space:]]*$' "$spec") == 1 ]] || { echo "Unexpected RPM spec structure" >&2; exit 1; }
+            sed -i '/^%install[[:space:]]*$/a cd "%{_topdir}/BUILD"' "$spec"
+            echo "Applied temporary FastForge #384 RPM working-directory fix."
+          fi
+        fi
+        ;;
+    esac
+  fi
+fi
+exec "$real_rpmbuild" "$@"
