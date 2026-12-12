@@ -13,6 +13,19 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// receive_sharing_intent declares Java 11 but does not declare a Kotlin
+// target. With the JDK 21 runner, Kotlin otherwise emits Java 21 bytecode.
+// Keep the dependency's declared Java target; do not disable validation.
+subprojects {
+    if (project.name == "receive_sharing_intent") {
+        project.plugins.withId("org.jetbrains.kotlin.android") {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+            }
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
