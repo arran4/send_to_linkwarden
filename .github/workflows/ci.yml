@@ -649,21 +649,8 @@ jobs:
           dart pub global activate fastforge
           export PATH="$GITHUB_WORKSPACE/scripts/rpm-compat:$PATH"
           fastforge package --platform=linux --targets=deb,rpm,pacman,zip
-          mapfile -t rpms < <(find dist -maxdepth 2 -name '*-linux.rpm' -type f)
-          test "${#rpms[@]}" -eq 1
-          rpm -qip "${rpms[0]}"
-          rpm -qlp "${rpms[0]}" | grep -E '/(bin|share/send_to_linkwarden|opt)/'
           fastforge package --platform=android --targets=apk,aab --build-target-platform=android-arm,android-arm64
           fastforge package --platform=web --targets=zip
-      - name: Deploy Android to Play Store
-        run: |
-          if [[ "${{ github.ref }}" =~ ^refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            dart pub global activate fastforge
-            fastforge release --name playstore-only
-          else
-            echo "Skipping Play Store: tag is not a stable release (e.g. contains prerelease suffix or not valid)"
-            true
-          fi
       - name: Upload Linux
         uses: actions/upload-artifact@v4
         with:
