@@ -34,22 +34,6 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
       "bundle": {
         "app": "send_to_linkwarden.app"
       }
-    },
-    "arch": {
-      "extends": "linux",
-      "dependencies": [
-        "gtk3",
-        "gcc-libs",
-        "libsecret"
-      ]
-    },
-    "nix": {
-      "extends": "linux",
-      "dependencies": [
-        "gtk3",
-        "glib",
-        "libsecret"
-      ]
     }
   },
   "description": "Send links to a Linkwarden server",
@@ -60,20 +44,6 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
       "binary": "send_to_linkwarden",
       "platform-assets": {
         "windows/x86_64": "*-windows.zip"
-      }
-    },
-    "linux": {
-      "id": "send-to-linkwarden",
-      "name": "Send to Linkwarden",
-      "binary": "send_to_linkwarden",
-      "platform-assets": {
-        "linux/x86_64": "*-linux.zip"
-      },
-      "bundle": {
-        "desktop-id": "com.arran4.send_to_linkwarden_v3",
-        "icon": "flatpak-icon.png",
-        "categories": "Network;Utility;",
-        "gtk": true
       }
     }
   }
