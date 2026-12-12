@@ -10,9 +10,37 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
       "flatpak-assets": {
         "x86_64": "*-linux.zip"
       }
+    },
+    "scoop": {
+      "id": "send-to-linkwarden",
+      "name": "Send to Linkwarden",
+      "description": "Send links to a Linkwarden server",
+      "binary": "send_to_linkwarden",
+      "platform-assets": {
+        "windows/x86_64": "*-windows.zip"
+      }
+    },
+    "winget": {
+      "id": "arran4.send-to-linkwarden",
+      "name": "Send to Linkwarden",
+      "description": "Send links to a Linkwarden server",
+      "binary": "send_to_linkwarden",
+      "platform-assets": {
+        "windows/x86_64": "*-windows-setup.exe"
+      }
+    },
+    "chocolatey": {
+      "id": "send-to-linkwarden",
+      "name": "Send to Linkwarden",
+      "description": "Send links to a Linkwarden server",
+      "binary": "send_to_linkwarden",
+      "platform-assets": {
+        "windows/x86_64": "*-windows.zip"
+      }
     }
   }
 }
+
 -- flatpak-binary/manifest.json.tmpl --
 {
   "app-id": "com.arran4.send_to_linkwarden_v3",
@@ -71,3 +99,26 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
     }
   ]
 }
+
+-- scoop-binary.tmpl --
+{
+  "version": {{ json .Version }},
+  "description": {{ json .Description }},
+  "homepage": {{ json .Homepage }},
+  "license": {{ json .License }},
+  "architecture": {
+    "64bit": {"url": {{ json .Asset.URL }}, "hash": {{ json .Asset.SHA256 }}}
+  },
+  "shortcuts": [["send_to_linkwarden.exe", "Send to Linkwarden"]]
+}
+-- winget-binary/installer.yaml.tmpl --
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: {{ json .Target.ID }}
+PackageVersion: {{ json .Version }}
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: {{ json .Asset.URL }}
+    InstallerSha256: {{ .Asset.SHA256 }}
+ManifestType: installer
+ManifestVersion: 1.6.0
