@@ -91,8 +91,7 @@ void main() {
         userInstanceValueReplayer.publish([
           UserInstance(
             id: 'instA',
-            server:
-                'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
+            server: 'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
             apiToken: 'tokenA',
           ),
         ]);
@@ -157,17 +156,18 @@ void main() {
       },
     );
 
-    testWidgets('Responsive Layout at 1200px constrains form width to max 600', (
-      WidgetTester tester,
-    ) async {
-      setViewportSize(tester, 1200, 800);
-      await tester.pumpWidget(buildTestWidget());
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Responsive Layout at 1200px constrains form width to max 600',
+      (WidgetTester tester) async {
+        setViewportSize(tester, 1200, 800);
+        await tester.pumpWidget(buildTestWidget());
+        await tester.pumpAndSettle();
 
-      final cardRect = tester.getRect(find.byType(Card).first);
-      // ConstrainedBox sets maxWidth to 600, Card might have margins, but its width will be <= 600
-      expect(cardRect.width, lessThanOrEqualTo(600));
-    });
+        final cardRect = tester.getRect(find.byType(Card).first);
+        // ConstrainedBox sets maxWidth to 600, Card might have margins, but its width will be <= 600
+        expect(cardRect.width, lessThanOrEqualTo(600));
+      },
+    );
 
     testWidgets('Responsive Layout at 768px constraints card correctly', (
       WidgetTester tester,

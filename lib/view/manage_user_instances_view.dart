@@ -101,9 +101,8 @@ class _ManageUserInstancesViewState extends State<ManageUserInstancesView> {
                                 );
                               } catch (e) {
                                 if (context.mounted) {
-                                  ScaffoldMessenger.of(
-                                    context,
-                                  ).hideCurrentSnackBar();
+                                  ScaffoldMessenger.of(context)
+                                      .hideCurrentSnackBar();
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(
@@ -194,33 +193,29 @@ class _ManageUserInstancesViewState extends State<ManageUserInstancesView> {
                                           try {
                                             await deleteUserInstance(instance);
                                             if (context.mounted) {
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).hideCurrentSnackBar();
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Instance deleted successfully.',
-                                                  ),
-                                                ),
-                                              );
+                                              ScaffoldMessenger.of(context)
+                                                  .hideCurrentSnackBar();
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'Instance deleted successfully.',
+                                                      ),
+                                                    ),
+                                                  );
                                             }
                                           } catch (error) {
                                             if (context.mounted) {
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).hideCurrentSnackBar();
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Failed to delete instance.',
-                                                  ),
-                                                ),
-                                              );
+                                              ScaffoldMessenger.of(context)
+                                                  .hideCurrentSnackBar();
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'Failed to delete instance.',
+                                                      ),
+                                                    ),
+                                                  );
                                             }
                                           }
                                         }

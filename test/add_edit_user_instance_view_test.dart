@@ -24,8 +24,7 @@ void main() {
         setViewportSize(tester, 320, 800);
         final editingInstance = UserInstance(
           id: 'instA',
-          server:
-              'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
+          server: 'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
           apiToken: 'tokenA',
         );
         userInstanceValueReplayer.publish([editingInstance]);

@@ -80,8 +80,7 @@ void main() {
   testWidgets('safe delete failure messaging without mutating view state', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
 
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
@@ -173,8 +172,7 @@ void main() {
   testWidgets('shows many instances when configured', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"},{"id":"2","server":"https://linkwarden.test.com","user":"testuser2"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"},{"id":"2","server":"https://linkwarden.test.com","user":"testuser2"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -205,8 +203,7 @@ void main() {
   testWidgets('navigates to add instance from list state', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -219,8 +216,7 @@ void main() {
   testWidgets('delete instance flow with confirmation', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -266,8 +262,7 @@ void main() {
   testWidgets('edit navigation receives correct instance arguments', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -286,8 +281,7 @@ void main() {
   testWidgets(
     'reorder upwards and downwards via ReorderableListView updates default',
     (WidgetTester tester) async {
-      readSecureStorage = (key) async =>
-          '[{"id":"1","server":"https://1.com","user":"user1"},{"id":"2","server":"https://2.com","user":"user2"},{"id":"3","server":"https://3.com","user":"user3"}]';
+      readSecureStorage = (key) async => '[{"id":"1","server":"https://1.com","user":"user1"},{"id":"2","server":"https://2.com","user":"user2"},{"id":"3","server":"https://3.com","user":"user3"}]';
 
       await setDefaultUserInstance('1');
       await tester.pumpWidget(createWidgetUnderTest());
