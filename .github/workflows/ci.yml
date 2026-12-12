@@ -577,6 +577,19 @@ jobs:
             $files = @(Get-ChildItem dist/*/* -File | Where-Object { $_.Name.EndsWith("-$suffix") -and $_.Length -gt 0 })
             if ($files.Count -ne 1) { throw "Expected one $suffix, found $($files.Count)" }
           }
+      - name: Verify complete Windows GUI archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zips = @(Get-ChildItem dist -Recurse -File -Filter '*-windows.zip')
+          if ($zips.Count -ne 1) { throw "Expected one Windows ZIP" }
+          $root = Join-Path $env:RUNNER_TEMP 'gui-package-smoke'
+          Expand-Archive $zips[0].FullName -DestinationPath $root
+          foreach ($file in @('send_to_linkwarden.exe', 'flutter_windows.dll', 'data/icudtl.dat', 'data/flutter_assets')) {
+            if (-not (Test-Path (Join-Path $root $file))) { throw "Missing $file" }
+          }
+          $bytes = [IO.File]::ReadAllBytes((Join-Path $root 'send_to_linkwarden.exe'))
+          if ([BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3c) + 4) -ne 0x8664) { throw 'Expected x64 executable' }
       - name: Upload Windows
         uses: actions/upload-artifact@v4
         with:
@@ -779,13 +792,12 @@ jobs:
           generate_release_notes: true
           files: dist-release/**
 
-      - name: Stage Flatpak package metadata
-        uses: arran4/pull-packager@v0.0.10
+      - name: Stage package metadata
+        uses: arran4/pull-packager@latest
         with:
-          version: v0.0.10
           mode: release
           tag: ${{ needs.release-context.outputs.release_tag }}
-          targets: flatpak
+          targets: flatpak,scoop,winget,chocolatey
           upload: 'false'
       - name: Verify the exact Flatpak release archive
         run: |
@@ -803,5 +815,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          gh release upload "$TAG" candidate/com.arran4.send_to_linkwarden_v3-flatpak-app.json candidate/com.arran4.send_to_linkwarden_v3-flatpak-manifest.json candidate/pull-packager-index.json
+          shopt -s nullglob
+          metadata=()
+          for file in candidate/*; do
+            [[ -f "$file" ]] || exit 1
+            [[ "$file" == candidate/pull-packager-index.json ]] || metadata+=("$file")
+          done
+          test "${#metadata[@]}" -eq 8
+          gh release upload "$TAG" "${metadata[@]}"
+          gh release upload "$TAG" candidate/pull-packager-index.json
           gh release edit "$TAG" --draft=false
