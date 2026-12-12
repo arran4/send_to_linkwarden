@@ -16,7 +16,8 @@ digest = hashlib.sha256(archive.read_bytes()).hexdigest()
 if manifest:
     doc = json.loads(pathlib.Path(manifest).read_text())
 else:
-    template = pathlib.Path(config).read_text().split("-- flatpak-binary/manifest.json.tmpl --\n", 1)[1]
+    import re
+    template = re.split(r"(?m)^-- .+ --\r?$", pathlib.Path(config).read_text().split("-- flatpak-binary/manifest.json.tmpl --\n", 1)[1], maxsplit=1)[0]
     doc = json.loads(template.replace("{{ json .Asset.URL }}", json.dumps("https://example.invalid/local.zip")).replace("{{ json .Asset.SHA256 }}", json.dumps(digest)).replace("{{ .Version }}", "0.0.0").replace("{{ .ReleaseDate }}", datetime.date.today().isoformat()))
 source = doc["modules"][-1]["sources"][0]
 assert source["type"] == "archive" and source["sha256"] == digest, "Release ZIP hash mismatch"
