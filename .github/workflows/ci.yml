@@ -565,13 +565,16 @@ jobs:
           choco install sed make yq -y
           yq -i ".version |= \"${SEMANTIC_VERSION}+\"" pubspec.yaml
           yq -i '.version += strenv(GITHUB_RUN_NUMBER)' pubspec.yaml
+      - name: Set up native Fastforge
+        uses: fastforgedev/actions/setup@48e39c45303705b8ab3eeea5700cd40ed3c38d93
+        with:
+          fastforge-version: '0.7.2'
       - name: Build On Windows
         run: |
           flutter pub get
           flutter test
           flutter config --enable-windows-desktop
-          dart pub global activate fastforge
-          fastforge package --platform=windows --targets=exe,msix,zip
+          fastforge --no-version-check workflow run --file .fastforge/workflows/windows.yml
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($suffix in @("windows-setup.exe", "windows.msix", "windows.zip")) {
             $files = @(Get-ChildItem dist/*/* -File | Where-Object { $_.Name.EndsWith("-$suffix") -and $_.Length -gt 0 })
@@ -642,15 +645,16 @@ jobs:
           echo "PLAYSTORE_CREDENTIALS=${PWD}/sendtolinkwarden-e713764ecb3d.json" >> $GITHUB_ENV
         env:
           SECRET_FILE: ${{ secrets.SECRET_FILE }}
+      - name: Set up native Fastforge
+        uses: fastforgedev/actions/setup@48e39c45303705b8ab3eeea5700cd40ed3c38d93
+        with:
+          fastforge-version: '0.7.2'
       - name: Build On Linux
         run: |
           flutter pub get
           flutter test
-          dart pub global activate fastforge
           export PATH="$GITHUB_WORKSPACE/scripts/rpm-compat:$PATH"
-          fastforge package --platform=linux --targets=deb,rpm,pacman,zip
-          fastforge package --platform=android --targets=apk,aab --build-target-platform=android-arm,android-arm64
-          fastforge package --platform=web --targets=zip
+          fastforge --no-version-check workflow run --file .fastforge/workflows/linux.yml
       - name: Upload Linux
         uses: actions/upload-artifact@v4
         with:
@@ -691,13 +695,16 @@ jobs:
           brew install yq
           yq -i ".version |= \"${SEMANTIC_VERSION}+\"" pubspec.yaml
           yq -i '.version += strenv(GITHUB_RUN_NUMBER)' pubspec.yaml
+      - name: Set up native Fastforge
+        uses: fastforgedev/actions/setup@48e39c45303705b8ab3eeea5700cd40ed3c38d93
+        with:
+          fastforge-version: '0.7.2'
       - name: Build On Mac OS X
         run: |
           flutter pub get
           flutter test
           flutter config --enable-macos-desktop
-          dart pub global activate fastforge
-          fastforge package --platform=macos --targets=dmg,zip
+          fastforge --no-version-check workflow run --file .fastforge/workflows/macos.yml
       - name: Upload macOS
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,7 @@
+name: Package windows
+on: workflow_dispatch
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - run: fastforge --no-version-check package --platform=windows --targets=exe,msix,zip --output dist/
