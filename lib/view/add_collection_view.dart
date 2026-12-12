@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flex_color_picker/flex_color_picker.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart' show colorToHex;
 import 'package:send_to_linkwarden/model/collection.dart';
 
 class AddCollectionViewArguments {
@@ -151,7 +152,13 @@ class _AddCollectionViewState extends State<AddCollectionView> {
                       title: const Text('Pick a color!'),
                       content: SingleChildScrollView(
                         child: ColorPicker(
-                          pickerColor: pickerColor,
+                          color: pickerColor,
+                          pickersEnabled: const {
+                            ColorPickerType.primary: false,
+                            ColorPickerType.accent: false,
+                            ColorPickerType.wheel: true,
+                          },
+                          showColorCode: true,
                           onColorChanged: (value) {
                             pickerColor = value;
                           },

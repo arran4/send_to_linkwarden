@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:send_to_linkwarden/model/collection.dart';
 import 'package:send_to_linkwarden/model/link.dart';

@@ -1,6 +1,6 @@
 import 'package:send_to_linkwarden/model/user_instance.dart';
 import 'package:send_to_linkwarden/core/pub_sub_replay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:send_to_linkwarden/state/user_instance_replayer.dart';
@@ -300,7 +300,7 @@ void main() {
       expect(listFinder, findsOneWidget);
 
       final ReorderableListView reorderableList = tester.widget(listFinder);
-      final ReorderCallback onReorder = reorderableList.onReorder;
+      final onReorder = reorderableList.onReorderItem!;
 
       onReorder(1, 0);
       await tester.pumpAndSettle();
@@ -308,7 +308,7 @@ void main() {
       expect(await loadDefaultUserInstance(), '2');
       expect(find.text('user2 (Default)'), findsOneWidget);
 
-      onReorder(0, 3);
+      onReorder(0, 2);
       await tester.pumpAndSettle();
 
       expect(await loadDefaultUserInstance(), '1');

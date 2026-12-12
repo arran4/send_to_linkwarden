@@ -755,7 +755,7 @@ jobs:
           # Linux
           ls dist-release/*-linux.deb || { echo "Missing Linux deb"; false; }
           ls dist-release/*-linux.rpm || { echo "Missing Linux rpm"; false; }
-          ls dist-release/*-linux.pacman || { echo "Missing Linux pacman"; false; }
+          ls dist-release/*-linux.pkg.tar.zst || { echo "Missing Linux pacman"; false; }
           ls dist-release/*-linux.zip || { echo "Missing Linux zip"; false; }
           # Android
           ls dist-release/*-android.apk || { echo "Missing Android apk"; false; }
