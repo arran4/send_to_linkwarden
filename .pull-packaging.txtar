@@ -12,27 +12,35 @@ Pull Packager Flatpak producer. Reuse the existing Linux ZIP release asset.
       }
     },
     "scoop": {
-      "id": "send-to-linkwarden",
-      "name": "Send to Linkwarden",
-      "description": "Send links to a Linkwarden server",
-      "binary": "send_to_linkwarden",
-      "platform-assets": {
-        "windows/x86_64": "*-windows.zip"
-      }
+      "extends": "windows"
     },
     "winget": {
+      "extends": "windows",
       "id": "arran4.send-to-linkwarden",
-      "name": "Send to Linkwarden",
-      "description": "Send links to a Linkwarden server",
-      "binary": "send_to_linkwarden",
       "platform-assets": {
         "windows/x86_64": "*-windows-setup.exe"
       }
     },
     "chocolatey": {
+      "extends": "windows"
+    },
+    "cask": {
       "id": "send-to-linkwarden",
       "name": "Send to Linkwarden",
-      "description": "Send links to a Linkwarden server",
+      "binary": "send_to_linkwarden",
+      "platform-assets": {
+        "macos/aarch64": "*-macos.dmg"
+      },
+      "bundle": {
+        "app": "send_to_linkwarden.app"
+      }
+    }
+  },
+  "description": "Send links to a Linkwarden server",
+  "profiles": {
+    "windows": {
+      "id": "send-to-linkwarden",
+      "name": "Send to Linkwarden",
       "binary": "send_to_linkwarden",
       "platform-assets": {
         "windows/x86_64": "*-windows.zip"

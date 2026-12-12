@@ -784,7 +784,7 @@ jobs:
         with:
           mode: release
           tag: ${{ needs.release-context.outputs.release_tag }}
-          targets: flatpak,scoop,winget,chocolatey
+          targets: flatpak,scoop,winget,chocolatey,cask
           upload: 'false'
       - name: Verify the exact Flatpak release archive
         run: |
@@ -808,7 +808,7 @@ jobs:
             [[ -f "$file" ]] || exit 1
             [[ "$file" == candidate/pull-packager-index.json ]] || metadata+=("$file")
           done
-          test "${#metadata[@]}" -eq 8
+          test "${#metadata[@]}" -eq 9
           gh release upload "$TAG" "${metadata[@]}"
           gh release upload "$TAG" candidate/pull-packager-index.json
           gh release edit "$TAG" --draft=false
