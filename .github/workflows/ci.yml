@@ -541,6 +541,13 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: ${{ env.DART_VERSION }}
+      - name: Ensure unzip is available for Flutter setup
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+          fi
+          command -v unzip
       - uses: subosito/flutter-action@v2
         with:
           cache: true
@@ -565,6 +572,11 @@ jobs:
           flutter config --enable-windows-desktop
           dart pub global activate fastforge
           fastforge package --platform=windows --targets=exe,msix,zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($suffix in @("windows-setup.exe", "windows.msix", "windows.zip")) {
+            $files = @(Get-ChildItem dist/*/* -File | Where-Object { $_.Name.EndsWith("-$suffix") -and $_.Length -gt 0 })
+            if ($files.Count -ne 1) { throw "Expected one $suffix, found $($files.Count)" }
+          }
       - name: Upload Windows
         uses: actions/upload-artifact@v4
         with:
