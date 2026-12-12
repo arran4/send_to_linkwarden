@@ -236,7 +236,10 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Check format
-        run: dart format --set-exit-if-changed .
+        run: |
+          dart format .
+          git diff -- '*.dart'
+          git diff --exit-code -- '*.dart'
 
   flutter-analyze:
     name: Flutter analyze

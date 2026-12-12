@@ -228,10 +228,7 @@ class IndividualKeyedPubSubReplay<K, T> {
   final void Function(IndividualKeyedPubSubReplay<K, T> queue, K currentKey)?
   _onNoLastMessage;
 
-  IndividualKeyedPubSubReplay({
-    void Function(IndividualKeyedPubSubReplay<K, T> queue, K currentKey)?
-    onNoLastMessage,
-  }) : _onNoLastMessage = onNoLastMessage;
+  IndividualKeyedPubSubReplay({this._onNoLastMessage});
 
   void _checkAndInitialize({
     required K currentKey,

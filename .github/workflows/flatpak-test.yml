@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.7'
+          channel: stable
       - name: Install desktop dependencies
         run: |
           sudo apt-get update
