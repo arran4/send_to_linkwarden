@@ -16,7 +16,6 @@ on:
       - 'test-*'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, closed]
-    branches: [main, master]
   release:
     types: [published]
   workflow_dispatch:
