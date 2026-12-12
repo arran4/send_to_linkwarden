@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.10.7 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -31,7 +32,9 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.5.3
-  flutter_colorpicker: ^1.1.0
+  flutter_colorpicker: ^1.1.0 # Color conversion helpers only.
+  flex_color_picker: ^4.0.0
+  material_ui: ^1.13.0
   uuid: ^3.0.7
   http: ^1.4.0
   html: ^0.15.6
@@ -54,7 +57,6 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  fastforge: ^0.6.6
   flutter_lints: ^6.0.0
   build_runner: ^2.4.15
   json_serializable: ^6.9.5

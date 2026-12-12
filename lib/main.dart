@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:send_to_linkwarden/state/dark_mode_notifier.dart';
 import 'package:send_to_linkwarden/util/extension_helper.dart';
 import 'package:send_to_linkwarden/view/add_collection_view.dart';

@@ -1,7 +1,9 @@
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'dart:io';
+
 import 'package:send_to_linkwarden/model/user_instance.dart';
 import 'package:send_to_linkwarden/api/linkwarden.dart';
 import 'package:send_to_linkwarden/state/user_instance_replayer.dart';
@@ -325,9 +327,8 @@ class _AddEditUserInstanceViewState extends State<AddEditUserInstanceView> {
         } on HttpException catch (e) {
           if (!mounted) return;
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(e.message)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(e.message)));
           return;
         } catch (e) {
           if (!mounted) return;
@@ -347,9 +348,8 @@ class _AddEditUserInstanceViewState extends State<AddEditUserInstanceView> {
         } on HttpException catch (e) {
           if (!mounted) return;
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(e.message)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(e.message)));
           return;
         } catch (e) {
           if (!mounted) return;

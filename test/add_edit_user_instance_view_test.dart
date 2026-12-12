@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:send_to_linkwarden/view/add_edit_user_instance_view.dart';
 import 'package:send_to_linkwarden/model/user_instance.dart';
@@ -24,8 +24,7 @@ void main() {
         setViewportSize(tester, 320, 800);
         final editingInstance = UserInstance(
           id: 'instA',
-          server:
-              'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
+          server: 'http://very-long-linkwarden-server-url-that-exceeds-screen-width.com',
           apiToken: 'tokenA',
         );
         userInstanceValueReplayer.publish([editingInstance]);

@@ -1,7 +1,7 @@
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart' show colorFromHex;
 import 'package:send_to_linkwarden/api/linkwarden.dart';
 import 'package:send_to_linkwarden/core/individual_keyed_pub_sub_replay.dart';
 import 'package:send_to_linkwarden/model/collection.dart';

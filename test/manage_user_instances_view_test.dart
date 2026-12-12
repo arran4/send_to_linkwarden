@@ -1,6 +1,6 @@
 import 'package:send_to_linkwarden/model/user_instance.dart';
 import 'package:send_to_linkwarden/core/pub_sub_replay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:send_to_linkwarden/state/user_instance_replayer.dart';
@@ -80,8 +80,7 @@ void main() {
   testWidgets('safe delete failure messaging without mutating view state', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
 
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
@@ -173,8 +172,7 @@ void main() {
   testWidgets('shows many instances when configured', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"},{"id":"2","server":"https://linkwarden.test.com","user":"testuser2"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"},{"id":"2","server":"https://linkwarden.test.com","user":"testuser2"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -205,8 +203,7 @@ void main() {
   testWidgets('navigates to add instance from list state', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -219,8 +216,7 @@ void main() {
   testWidgets('delete instance flow with confirmation', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -266,8 +262,7 @@ void main() {
   testWidgets('edit navigation receives correct instance arguments', (
     WidgetTester tester,
   ) async {
-    readSecureStorage = (key) async =>
-        '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
+    readSecureStorage = (key) async => '[{"id":"1","server":"https://linkwarden.example.com","user":"testuser1"}]';
     await tester.pumpWidget(createWidgetUnderTest());
     await tester.pumpAndSettle();
 
@@ -286,8 +281,7 @@ void main() {
   testWidgets(
     'reorder upwards and downwards via ReorderableListView updates default',
     (WidgetTester tester) async {
-      readSecureStorage = (key) async =>
-          '[{"id":"1","server":"https://1.com","user":"user1"},{"id":"2","server":"https://2.com","user":"user2"},{"id":"3","server":"https://3.com","user":"user3"}]';
+      readSecureStorage = (key) async => '[{"id":"1","server":"https://1.com","user":"user1"},{"id":"2","server":"https://2.com","user":"user2"},{"id":"3","server":"https://3.com","user":"user3"}]';
 
       await setDefaultUserInstance('1');
       await tester.pumpWidget(createWidgetUnderTest());
@@ -300,7 +294,7 @@ void main() {
       expect(listFinder, findsOneWidget);
 
       final ReorderableListView reorderableList = tester.widget(listFinder);
-      final ReorderCallback onReorder = reorderableList.onReorder;
+      final onReorder = reorderableList.onReorderItem!;
 
       onReorder(1, 0);
       await tester.pumpAndSettle();
@@ -308,7 +302,7 @@ void main() {
       expect(await loadDefaultUserInstance(), '2');
       expect(find.text('user2 (Default)'), findsOneWidget);
 
-      onReorder(0, 3);
+      onReorder(0, 2);
       await tester.pumpAndSettle();
 
       expect(await loadDefaultUserInstance(), '1');
