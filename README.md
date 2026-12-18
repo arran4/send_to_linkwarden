@@ -12,7 +12,15 @@ the official browser extension.
 The link form now fetches a small portion of the target page to display a
 preview image and pre-fill the title and description when available.
 
-![Screenshot_20240823_155131.png](assets%2FScreenshot_20240823_155131.png)
+## Screenshots
+
+### Desktop
+
+![Desktop Add Bookmark form with a selected collection, title and description](assets/screenshots/desktop-add-link-populated.png)
+
+### Mobile
+
+<img src="assets/screenshots/add-link-preview-filled.png" alt="Mobile Add Bookmark form with a filled title and description" width="260" />
 
 ## License
 
