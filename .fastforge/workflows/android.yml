@@ -1,0 +1,7 @@
+name: Package Android without publishing
+on: workflow_dispatch
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - run: fastforge --no-version-check package --platform=android --targets=apk,aab --build-target-platform=android-arm,android-arm64 --output dist/

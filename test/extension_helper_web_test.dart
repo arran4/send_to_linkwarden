@@ -2,6 +2,7 @@
 library;
 
 import 'dart:js_interop';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:send_to_linkwarden/util/extension_helper_web.dart';
 
@@ -47,10 +48,8 @@ void main() {
       eval('delete window.chrome;');
     });
 
-    test(
-      'handles Chrome tabs.query with runtime error (undefined callback argument)',
-      () async {
-        eval('''
+    test('handles Chrome tabs.query with runtime error (undefined callback argument)', () async {
+      eval('''
         window.chrome = {
           tabs: {
             query: function(queryInfo, callback) {
@@ -60,12 +59,11 @@ void main() {
           }
         };
       ''');
-        final url = await getCurrentTabUrl();
-        expect(url, isNull);
+      final url = await getCurrentTabUrl();
+      expect(url, isNull);
 
-        eval('delete window.chrome;');
-      },
-    );
+      eval('delete window.chrome;');
+    });
 
     test('handles Firefox browser.tabs.query with valid response', () async {
       eval('''

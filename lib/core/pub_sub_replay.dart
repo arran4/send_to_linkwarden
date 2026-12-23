@@ -5,8 +5,7 @@ class PubSubReplay<T> {
   final List<StreamController<T>> _subscribers = [];
   void Function(PubSubReplay<T> queue)? _onNoLastMessage;
 
-  PubSubReplay({void Function(PubSubReplay<T> queue)? onNoLastMessage})
-    : _onNoLastMessage = onNoLastMessage;
+  PubSubReplay({this._onNoLastMessage});
 
   void publishError(Object error) {
     for (var subscriber in _subscribers) {
