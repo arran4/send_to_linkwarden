@@ -1,0 +1,18 @@
+name: Package and publish to Google Play (explicit invocation only)
+on: workflow_dispatch
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - id: package
+        uses: fastforgedev/actions/package
+        with:
+          platform: android
+          target: aab
+          output: dist/
+          build-args: '{"target-platform":"android-arm,android-arm64"}'
+      - uses: fastforgedev/actions/publish
+        with:
+          path: ${{ steps.package.outputs.artifact-paths }}
+          target: playstore
+          publish-args: '{"package-name":"com.arran4.send_to_linkwarden_v3","track":"production"}'

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:send_to_linkwarden/model/tag.dart';
 import 'package:send_to_linkwarden/view/select_tags_view.dart';
@@ -38,21 +38,24 @@ void main() {
       },
     );
 
-    testWidgets('Responsive Layout at 1200px constrains form width to max 600', (
-      WidgetTester tester,
-    ) async {
-      setViewportSize(tester, 1200, 800);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: SelectTagsView(arguments: SelectTagsViewArguments(allTags: [])),
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Responsive Layout at 1200px constrains form width to max 600',
+      (WidgetTester tester) async {
+        setViewportSize(tester, 1200, 800);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: SelectTagsView(
+              arguments: SelectTagsViewArguments(allTags: []),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      final cardRect = tester.getRect(find.byType(Card).first);
-      // ConstrainedBox sets maxWidth to 600, Card might have margins, but its width will be <= 600
-      expect(cardRect.width, lessThanOrEqualTo(600));
-    });
+        final cardRect = tester.getRect(find.byType(Card).first);
+        // ConstrainedBox sets maxWidth to 600, Card might have margins, but its width will be <= 600
+        expect(cardRect.width, lessThanOrEqualTo(600));
+      },
+    );
 
     testWidgets('substring match filtering shows create option', (
       WidgetTester tester,
@@ -365,45 +368,46 @@ void main() {
       },
     );
 
-    testWidgets('whitespace in existing tag avoids duplication when searching', (
-      WidgetTester tester,
-    ) async {
-      final List<Tag> allTags = [Tag(name: ' existing ')];
+    testWidgets(
+      'whitespace in existing tag avoids duplication when searching',
+      (WidgetTester tester) async {
+        final List<Tag> allTags = [Tag(name: ' existing ')];
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: SelectTagsView(
-            arguments: SelectTagsViewArguments(allTags: allTags),
+        await tester.pumpWidget(
+          MaterialApp(
+            home: SelectTagsView(
+              arguments: SelectTagsViewArguments(allTags: allTags),
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
 
-      // Enter a search string matching the existing tag's trimmed value
-      await tester.enterText(find.byType(TextField), 'existing');
-      await tester.pumpAndSettle();
+        // Enter a search string matching the existing tag's trimmed value
+        await tester.enterText(find.byType(TextField), 'existing');
+        await tester.pumpAndSettle();
 
-      // Ensure ' existing ' is visible
-      expect(
-        find.descendant(
-          of: find.byType(ListTile),
-          matching: find.text(' existing '),
-        ),
-        findsOneWidget,
-      );
+        // Ensure ' existing ' is visible
+        expect(
+          find.descendant(
+            of: find.byType(ListTile),
+            matching: find.text(' existing '),
+          ),
+          findsOneWidget,
+        );
 
-      // Ensure 'Create tag 'existing'' is NOT presented because of trim equivalence
-      expect(find.text("Create tag 'existing'"), findsNothing);
+        // Ensure 'Create tag 'existing'' is NOT presented because of trim equivalence
+        expect(find.text("Create tag 'existing'"), findsNothing);
 
-      // Submit
-      await tester.testTextInput.receiveAction(TextInputAction.done);
-      await tester.pumpAndSettle();
+        // Submit
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
 
-      // Ensure canonical tag gets checked
-      final Checkbox checkbox = tester.widget(find.byType(Checkbox));
-      expect(checkbox.value, isTrue);
-    });
+        // Ensure canonical tag gets checked
+        final Checkbox checkbox = tester.widget(find.byType(Checkbox));
+        expect(checkbox.value, isTrue);
+      },
+    );
 
     testWidgets('unrelated tag exists and no-match search offers creation', (
       WidgetTester tester,

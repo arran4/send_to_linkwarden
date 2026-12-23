@@ -7,12 +7,7 @@ class SingleKeyedPubSubReplay<K, T> {
   final void Function(SingleKeyedPubSubReplay<K, T> queue, K currentKey)?
   _onNoLastMessage;
 
-  SingleKeyedPubSubReplay({
-    required K currentKey,
-    void Function(SingleKeyedPubSubReplay<K, T> queue, K currentKey)?
-    onNoLastMessage,
-  }) : _onNoLastMessage = onNoLastMessage,
-       _currentKey = currentKey;
+  SingleKeyedPubSubReplay({required this._currentKey, this._onNoLastMessage});
 
   K get currentKey {
     return _currentKey;

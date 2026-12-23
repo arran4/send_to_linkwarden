@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:send_to_linkwarden/model/tag.dart';
 import 'package:send_to_linkwarden/model/user_instance.dart';

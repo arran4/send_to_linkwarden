@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:send_to_linkwarden/model/user_instance.dart';
 import 'package:send_to_linkwarden/state/user_instance_replayer.dart';
 import 'package:send_to_linkwarden/view/add_edit_user_instance_view.dart';
@@ -92,14 +92,17 @@ class _ManageUserInstancesViewState extends State<ManageUserInstancesView> {
                           child: ReorderableListView.builder(
                             buildDefaultDragHandles: false,
                             itemCount: instances.length,
-                            onReorder: (oldIndex, newIndex) async {
+                            onReorderItem: (oldIndex, newIndex) async {
                               try {
-                                await reorderUserInstances(oldIndex, newIndex);
+                                // The persistence API still accepts the legacy insertion index.
+                                await reorderUserInstances(
+                                  oldIndex,
+                                  newIndex > oldIndex ? newIndex + 1 : newIndex,
+                                );
                               } catch (e) {
                                 if (context.mounted) {
-                                  ScaffoldMessenger.of(
-                                    context,
-                                  ).hideCurrentSnackBar();
+                                  ScaffoldMessenger.of(context)
+                                      .hideCurrentSnackBar();
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(
@@ -190,33 +193,29 @@ class _ManageUserInstancesViewState extends State<ManageUserInstancesView> {
                                           try {
                                             await deleteUserInstance(instance);
                                             if (context.mounted) {
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).hideCurrentSnackBar();
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Instance deleted successfully.',
-                                                  ),
-                                                ),
-                                              );
+                                              ScaffoldMessenger.of(context)
+                                                  .hideCurrentSnackBar();
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'Instance deleted successfully.',
+                                                      ),
+                                                    ),
+                                                  );
                                             }
                                           } catch (error) {
                                             if (context.mounted) {
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).hideCurrentSnackBar();
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Failed to delete instance.',
-                                                  ),
-                                                ),
-                                              );
+                                              ScaffoldMessenger.of(context)
+                                                  .hideCurrentSnackBar();
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'Failed to delete instance.',
+                                                      ),
+                                                    ),
+                                                  );
                                             }
                                           }
                                         }
