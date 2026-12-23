@@ -1,11 +1,5 @@
-# Agent Instructions
+# Agent guidance
 
-## Testing
+Use the Flutter SDK version pinned in [`.fvmrc`](.fvmrc), as CI does. If installing the SDK locally, add its `bin/` directory to `PATH`.
 
-All automated tests are run using Flutter. To install Flutter:
-
-1. Download `https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.38.7-stable.tar.xz`.
-2. Extract the archive to a convenient location (for example `~/.flutter`).
-3. Add the extracted `bin` directory to the `PATH` environment variable.
-
-After installing, run `flutter doctor` to verify the setup and use `flutter test` to execute the test suite.
+Run `flutter doctor` to check the installation and `flutter test` to verify the code.
